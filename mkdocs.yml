@@ -1,0 +1,86 @@
+site_name: pycycle
+site_description: Python port of tricycle (Zheng et al. 2022) for inferring cell cycle position from single-cell RNA-seq.
+repo_url: https://github.com/gofflab/pycycle
+repo_name: gofflab/pycycle
+edit_uri: edit/main/docs/
+copyright: >-
+  pycycle is a port of tricycle by S. C. Zheng, G. Stein-O'Brien, J. J. Augustin, J. Slosberg,
+  G. A. Carosso, B. Winer, G. Shin, H. T. Bjornsson, L. A. Goff and K. D. Hansen. GPL-3.0.
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Tutorial: tutorial.md
+  - R to Python: r-to-python.md
+  - Validation against R: validation.md
+  - Bundled data: data.md
+  - API reference:
+      - Overview: api/index.md
+      - Analysis (pycycle.tl): api/tl.md
+      - Plotting (pycycle.pl): api/pl.md
+      - Core algorithms (pycycle.core): api/core.md
+      - Datasets (pycycle.datasets): api/datasets.md
+  - Development: development.md
+  - Credits and citation: credits.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_root_heading: true
+            show_root_full_path: false
+            show_source: true
+            show_signature_annotations: true
+            separate_signature: true
+            members_order: source
+            heading_level: 3
+            merge_init_into_class: true
+
+exclude_docs: |
+  _generated/
+
+strict: true

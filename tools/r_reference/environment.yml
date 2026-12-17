@@ -1,0 +1,22 @@
+# R environment used to export the bundled data and to generate the reference
+# output for the regression tests (tests/fixtures/r_reference).
+#
+#   micromamba create -f tools/r_reference/environment.yml
+#   micromamba run -n pycycle-r-reference Rscript tools/r_reference/generate_reference.R
+name: pycycle-r-reference
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base>=4.4
+  - bioconductor-tricycle
+  - bioconductor-singlecellexperiment
+  - bioconductor-scater
+  - bioconductor-biocsingular
+  - bioconductor-annotationdbi
+  - bioconductor-org.mm.eg.db
+  - bioconductor-org.hs.eg.db
+  - r-circular
+  - r-matrix
+  - r-jsonlite

@@ -1,0 +1,4 @@
+# Reference data are generated; keep diffs readable and line endings stable.
+tests/fixtures/r_reference/*.csv text eol=lf linguist-generated=true
+src/pycycle/datasets/data/**/*.csv text eol=lf
+src/pycycle/datasets/data/**/*.npz binary

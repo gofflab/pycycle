@@ -1,0 +1,16 @@
+{
+  "provenance": {
+    "source": "Bioconductor tricycle",
+    "tricycle_version": "1.18.0",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "exported": "2026-12-17"
+  },
+  "files": {
+    "RevelioGeneList.json": "fc82b226ad970abddc9260f1e32db02e12685373967f103589e17f6486402b8f",
+    "neuroRef.csv": "97997f5ee057260f52717496f258b03fd1113bbafa67c2e225ec2aa25ad26639",
+    "neurosphere_example/counts.npz": "ae86a552c5a90fa0f61cd8f5968f77e4f94933b3dbe869f9320be88f806c14e1",
+    "neurosphere_example/logcounts.npz": "137c150d0282b76824c7ec591aab2176861bd6e7794b5087a6b3f965df43e6ee",
+    "neurosphere_example/obs.csv": "0d65cd088c7de57e5725588d64044fb1aaf4df27489b4eb39c8ee31a73e47615",
+    "neurosphere_example/var.csv": "e0a8f36e4248504fb098df6ef88e9431b8daba489e9512df1980818db2b011ab"
+  }
+}

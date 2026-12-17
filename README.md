@@ -113,17 +113,19 @@ compares.
 | Periodic loess: fitted values, predictions | 5 × 10⁻¹⁵ |
 | Total-UMI diagnostic fit | 2 × 10⁻¹⁴ |
 | von Mises kernel densities | 9 × 10⁻¹⁶ |
-| Schwabe stage labels | identical |
+| Schwabe stage labels (symbols, Ensembl IDs, mouse, human) | identical |
 | Cyclic colour palette (500 colours) | identical |
 | PCA scores and loadings, R exact solver | 3 × 10⁻¹³ |
+| θ on a reference re-learned with `run_pca_cc_genes` | 5 × 10⁻¹⁵ |
 
 Bit-for-bit identity is not attainable between two numerical stacks (R itself
 differs at this level between BLAS builds); the differences above are
 floating-point round-off, about twelve orders of magnitude below anything
 biologically meaningful. One caveat concerns `run_pca_cc_genes`: the default
 PCA solver of the R function is randomised and approximate, so its own output
-varies with the random seed; pycycle matches R's exact solver on all
-components and R's default solver on the leading ones.
+varies with the random seed, including the signs of the components; pycycle
+matches R's exact solver on all components and R's default solver on the
+leading ones.
 [Validation](https://github.com/gofflab/pycycle/blob/main/docs/validation.md)
 explains this, lists every test case and tolerance, gives the full table of
 measured differences, and shows how to regenerate the reference from R.

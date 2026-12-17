@@ -127,8 +127,9 @@ None changes a number that both implementations compute.
    from a random vector (which is why the R result depends on `set.seed`).
    pycycle computes the exact SVD, which is deterministic. The two agree to
    round-off on the leading components, including the two used as a reference,
-   and to IRLBA's convergence tolerance on the trailing ones. Details are in
-   [Validation](validation.md#principal-component-analysis).
+   and to IRLBA's convergence tolerance on the trailing ones. The signs of the
+   components are arbitrary in both and, in R, change with the seed. Details
+   are in [Validation](validation.md#principal-component-analysis).
 6. **Zero-variance marker genes in `estimate_schwabe_stage`.** If a marker gene
    is constant within a batch, its correlation with the stage mean is
    undefined and the R code stops with an error. pycycle treats such a gene as

@@ -72,7 +72,7 @@ Whitfield et al. (2002).
 
 The R package queries `org.Mm.eg.db` and `org.Hs.eg.db` at run time for three
 things. So that the same calls work in Python without Bioconductor, pycycle
-can carry frozen extracts of those databases, restricted to what the package
+carries frozen extracts of those databases, restricted to what the package
 needs:
 
 | Loader | File | Content | Used by |
@@ -80,7 +80,23 @@ needs:
 | `go_cell_cycle_genes(species, gene_type)` | `annotation/go_cell_cycle_{mouse,human}.csv` | Ensembl IDs and symbols of genes annotated to GO:0007049 (*cell cycle*) or a descendant term | `run_pca_cc_genes` |
 | `ensembl_to_symbol(species)` | `annotation/ensembl_symbol_{mouse,human}.csv` | Ensembl ID to symbol, for the genes of the reference and of the marker list | `project_cycle_space` (human Ensembl IDs), `estimate_schwabe_stage` (Ensembl IDs) |
 
---8<-- "docs/_generated/annotation_status.md"
+The snapshots were taken from **org.Mm.eg.db 3.22.0** and **org.Hs.eg.db
+3.22.0** (Bioconductor 3.22; GO source dated 2025-07-22) by
+`tools/r_reference/export_annotation.R`, which evaluates the same
+`AnnotationDbi` queries the R package issues. The versions are recorded under
+`provenance["annotation"]` in the manifest.
+
+| | Mouse | Human |
+|---|---|---|
+| GO cell cycle genes, Ensembl IDs | 1,712 | 1,895 |
+| GO cell cycle genes, symbols | 1,724 | 1,709 |
+| Ensembl ID to symbol entries | 1,042 | 1,192 |
+
+The Ensembl-to-symbol tables are restricted to genes whose symbol occurs in
+the reference or in the marker list. A gene outside that set can never be
+matched by either function, so the restriction cannot alter a result; the
+regression tests confirm this by comparing with R runs that used the complete
+databases.
 
 Gene annotation changes between releases. A frozen snapshot makes pycycle
 reproducible, but it will not track new annotation; R users have the same
@@ -107,4 +123,9 @@ import.
 
 ## License
 
-The data are distributed, like the R package they come from, under GPL-3.
+The tricycle data are distributed, like the R package they come from, under
+GPL-3. The annotation snapshots are extracts of the Bioconductor packages
+org.Mm.eg.db and org.Hs.eg.db (Artistic-2.0), which compile public data from
+NCBI Entrez Gene, Ensembl and the Gene Ontology Consortium (GO annotations are
+released under CC BY 4.0). See
+[`NOTICE.md`](https://github.com/gofflab/pycycle/blob/main/NOTICE.md).

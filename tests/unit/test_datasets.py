@@ -106,3 +106,32 @@ def test_read_csv_exact_round_trips_doubles(tmp_path):
     assert table["name"].iloc[0] == "g0"
     with open(path) as fh:
         pd.testing.assert_frame_equal(read_csv_exact(fh, index_col="name"), table.set_index("name"))
+
+
+@pytest.mark.parametrize("species", ["mouse", "human"])
+def test_annotation_snapshots(species):
+    prefix = "ENSMUSG" if species == "mouse" else "ENSG"
+    ensembl = pc.datasets.go_cell_cycle_genes(species)
+    symbols = pc.datasets.go_cell_cycle_genes(species, gene_type="SYMBOL")
+    assert len(ensembl) > 1000 and len(set(ensembl)) == len(ensembl)
+    assert all(g.startswith(prefix) for g in ensembl)
+    assert len(symbols) > 1000 and not any(s.startswith(prefix) for s in symbols)
+
+    mapping = pc.datasets.ensembl_to_symbol(species)
+    assert mapping.index.is_unique
+    assert all(g.startswith(prefix) for g in mapping.index)
+    # every reference gene that the annotation knows is reachable by Ensembl ID
+    ref = pc.datasets.neuro_ref()
+    assert len(set(mapping.str.upper()) & set(ref["SYMBOL"])) > 450
+    # the returned object is a copy
+    mapping.iloc[0] = "changed"
+    assert pc.datasets.ensembl_to_symbol(species).iloc[0] != "changed"
+
+
+def test_mouse_snapshot_agrees_with_reference_annotation():
+    """The symbols tricycle stored in neuroRef agree with the bundled Ensembl map."""
+    ref = pc.datasets.neuro_ref().set_index("ensembl")
+    mapping = pc.datasets.ensembl_to_symbol("mouse")
+    shared = ref.index.intersection(mapping.index)
+    agree = (mapping.loc[shared].str.upper() == ref.loc[shared, "SYMBOL"]).mean()
+    assert len(shared) > 450 and agree > 0.95

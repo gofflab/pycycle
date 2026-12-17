@@ -23,6 +23,10 @@ First release: a complete Python port of the R/Bioconductor package tricycle
 - `pycycle.core`: array-level implementations of every algorithm for reuse.
 - `pycycle.datasets`: the `neuroRef` reference, the `RevelioGeneList` marker
   genes and the `neurosphere_example` dataset of the R package.
+- Annotation snapshots from org.Mm.eg.db and org.Hs.eg.db 3.22.0 (GO cell
+  cycle gene sets and Ensembl-to-symbol maps), so that every call of the R
+  package works without Bioconductor; each can be overridden (`cc_genes`,
+  `ensembl_to_symbol`).
 - Helpers without a direct R counterpart: `get_rotation`,
   `ccposition_density`, `circular_correlation`.
 - Regression tests comparing every numerical output with reference output of

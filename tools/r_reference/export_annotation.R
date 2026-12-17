@@ -61,12 +61,11 @@ for (species in names(dbs)) {
         db, keytype = "GOALL", keys = "GO:0007049", columns = "SYMBOL"))[, "SYMBOL"]
     ens <- unique(ens[!is.na(ens)])
     sym <- unique(sym[!is.na(sym)])
-    # Two independent columns, padded to equal length: only membership in each
-    # column is ever used (R: `gname %in% cycle.anno`).
-    n <- max(length(ens), length(sym))
-    write_csv(data.frame(ENSEMBL = c(ens, rep(NA, n - length(ens))),
-                         SYMBOL = c(sym, rep(NA, n - length(sym))),
-                         stringsAsFactors = FALSE),
+    # Long format: the two identifier types are queried independently and only
+    # membership is ever used (R: `gname %in% cycle.anno`), so the Ensembl IDs
+    # and the symbols are not paired with one another.
+    write_csv(data.frame(type = rep(c("ENSEMBL", "SYMBOL"), c(length(ens), length(sym))),
+                         gene = c(ens, sym), stringsAsFactors = FALSE),
               sprintf("go_cell_cycle_%s.csv", species))
 
     # --- Ensembl -> symbol, multiVals = "first" -----------------------------

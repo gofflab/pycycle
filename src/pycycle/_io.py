@@ -27,7 +27,7 @@ class Expression:
 
 
 def is_anndata(data: Any) -> bool:
-    """Return True if ``data`` is an :class:`anndata.AnnData`."""
+    """Return True if ``data`` is an ``anndata.AnnData``."""
     return isinstance(data, AnnData)
 
 
@@ -42,7 +42,7 @@ def get_expression(
     Parameters
     ----------
     data
-        :class:`~anndata.AnnData`, :class:`pandas.DataFrame` (rows are cells,
+        ``anndata.AnnData``, ``pandas.DataFrame`` (rows are cells,
         columns are genes), NumPy array or SciPy sparse matrix (cells x genes).
     layer
         For AnnData input, the layer holding log-expression values; ``None``
@@ -144,14 +144,14 @@ def read_csv_exact(source: Any, **kwargs: Any) -> pd.DataFrame:
     available in every pandas version. Reproducing R output to round-off needs
     the exact conversion, so floating-point columns are re-parsed here with
     Python's correctly rounded ``float``. Column types are otherwise those
-    inferred by :func:`pandas.read_csv`.
+    inferred by ``pandas.read_csv``.
 
     Parameters
     ----------
     source
         A path or an open text file.
     **kwargs
-        Passed to :func:`pandas.read_csv`.
+        Passed to ``pandas.read_csv``.
 
     Returns
     -------

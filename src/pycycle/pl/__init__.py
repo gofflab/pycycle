@@ -4,7 +4,7 @@ Counterparts of the ggplot2-based visualisations of tricycle (Zheng et al.,
 2022). The figures are designed to convey the same information as the R
 originals, not to be pixel-identical.
 
-All functions here are also available from the top-level :mod:`pycycle`
+All functions here are also available from the top-level ``pycycle``
 namespace.
 """
 

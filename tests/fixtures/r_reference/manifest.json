@@ -13,8 +13,8 @@
     "circular": "0.5.2",
     "Matrix": "1.7.6",
     "AnnotationDbi": "1.72.0",
-    "org.Mm.eg.db": null,
-    "org.Hs.eg.db": null
+    "org.Mm.eg.db": "3.22.0",
+    "org.Hs.eg.db": "3.22.0"
   },
   "number_format": "%.17g",
   "cases": {
@@ -77,6 +77,19 @@
       "call": "project_cycle_space(logcounts, gname = dup_symbols, gname.type = 'SYMBOL')",
       "nrow": 400,
       "n_projection_genes": 470
+    },
+    "pseudo_human_ensembl": {
+      "file": "pseudo_human_ensembl.csv",
+      "description": "Pseudo-human Ensembl IDs for the example genes (input).",
+      "call": "mapIds(org.Hs.eg.db, toupper(Gene), 'ENSEMBL', 'SYMBOL', multiVals = 'first')",
+      "nrow": 1500
+    },
+    "projection_human_ensembl": {
+      "file": "projection_human_ensembl.csv",
+      "description": "Human mode with Ensembl IDs mapped to symbols through org.Hs.eg.db.",
+      "call": "project_cycle_space(logcounts, gname = hs_ids, species = 'human')",
+      "nrow": 400,
+      "n_projection_genes": 483
     },
     "position": {
       "file": "position.csv",
@@ -240,6 +253,61 @@
       "call": "scater::runPCA(neurosphere_example[1:800, ], exprs_values = 'logcounts', ntop = 500, ncomponents = 20, BSPARAM = BiocSingular::ExactParam())",
       "nrow": 20
     },
+    "pca_cc_genes_scores": {
+      "file": "pca_cc_genes_scores.csv",
+      "description": "run_pca_cc_genes with default arguments. PC scores.",
+      "call": "run_pca_cc_genes(neurosphere_example, exprs_values = 'logcounts', species = 'mouse')",
+      "nrow": 400,
+      "n_go_genes_found": 559,
+      "solver": "FastAutoParam",
+      "seed": 100
+    },
+    "pca_cc_genes_rotation": {
+      "file": "pca_cc_genes_rotation.csv",
+      "description": "run_pca_cc_genes with default arguments. Rotation matrix.",
+      "call": "run_pca_cc_genes(neurosphere_example, exprs_values = 'logcounts', species = 'mouse')",
+      "nrow": 500
+    },
+    "pca_cc_genes_variance": {
+      "file": "pca_cc_genes_variance.csv",
+      "description": "run_pca_cc_genes with default arguments. Variance explained.",
+      "call": "run_pca_cc_genes(neurosphere_example, exprs_values = 'logcounts', species = 'mouse')",
+      "nrow": 20
+    },
+    "pca_cc_genes_subset": {
+      "file": "pca_cc_genes_subset.csv",
+      "description": "Genes retained by run_pca_cc_genes (GO:0007049 genes present in the data).",
+      "call": "rownames(run_pca_cc_genes(neurosphere_example))",
+      "nrow": 559
+    },
+    "position_new_reference": {
+      "file": "position_new_reference.csv",
+      "description": "Positions inferred with the reference re-learned by run_pca_cc_genes.",
+      "call": "estimate_cycle_position(neurosphere_example, ref.m = new.ref)",
+      "nrow": 400,
+      "circular_correlation": "0.96565809492437493"
+    },
+    "pca_cc_genes_symbol_scores": {
+      "file": "pca_cc_genes_symbol_scores.csv",
+      "description": "run_pca_cc_genes with gene symbols, ntop = 200, ncomponents = 5. PC scores.",
+      "call": "run_pca_cc_genes(neurosphere_example, gname = Gene, gname.type = 'SYMBOL', ntop = 200, ncomponents = 5)",
+      "nrow": 400,
+      "n_go_genes_found": 553,
+      "solver": "FastAutoParam",
+      "seed": 100
+    },
+    "pca_cc_genes_symbol_rotation": {
+      "file": "pca_cc_genes_symbol_rotation.csv",
+      "description": "run_pca_cc_genes with gene symbols, ntop = 200, ncomponents = 5. Rotation matrix.",
+      "call": "run_pca_cc_genes(neurosphere_example, gname = Gene, gname.type = 'SYMBOL', ntop = 200, ncomponents = 5)",
+      "nrow": 200
+    },
+    "pca_cc_genes_symbol_variance": {
+      "file": "pca_cc_genes_symbol_variance.csv",
+      "description": "run_pca_cc_genes with gene symbols, ntop = 200, ncomponents = 5. Variance explained.",
+      "call": "run_pca_cc_genes(neurosphere_example, gname = Gene, gname.type = 'SYMBOL', ntop = 200, ncomponents = 5)",
+      "nrow": 5
+    },
     "density_sample_bw30_stratified": {
       "file": "density_sample_bw30_stratified.csv",
       "description": "plot_ccposition_den by sample, bw = 30. Stratified densities (strati.df).",
@@ -296,10 +364,5 @@
       "value": "0.95070681427015769"
     }
   },
-  "skipped": {
-    "projection_human_ensembl": "org.Hs.eg.db is not installed",
-    "schwabe_stage.ensembl": "org.Mm.eg.db is not installed",
-    "schwabe_stage.human_ensembl": "org.Hs.eg.db is not installed",
-    "pca_cc_genes": "org.Mm.eg.db is not installed"
-  }
+  "skipped": []
 }

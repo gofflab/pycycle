@@ -1,8 +1,8 @@
 """Circular statistics used by tricycle.
 
-:func:`vonmises_density` reproduces ``circular::density.circular(...,
+``vonmises_density`` reproduces ``circular::density.circular(...,
 kernel = "vonmises")`` as called by ``plot_ccposition_den`` in tricycle (Zheng
-et al., 2022). :func:`circular_correlation` implements the circular
+et al., 2022). ``circular_correlation`` implements the circular
 correlation coefficient recommended in the tricycle vignette for comparing two
 sets of cell cycle positions.
 """

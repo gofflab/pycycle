@@ -22,7 +22,7 @@ def cyclic_colors(hue_colors: Sequence[str] | None = None, hue_n: int = 500) -> 
     hue_colors
         Anchor colours; for a cyclic scale the first should look very similar
         to the last. Defaults to the palette chosen by the tricycle authors
-        (:data:`pycycle.CYCLIC_PALETTE`).
+        (``pycycle.CYCLIC_PALETTE``).
     hue_n
         Number of colours (R: ``hue.n``).
 
@@ -61,7 +61,7 @@ def cyclic_cmap(hue_colors: Sequence[str] | None = None, hue_n: int = 500) -> Li
 
     Because θ wraps around at 2π, it must be shown with a colour scale whose
     two ends coincide. The colormap consists of the ``hue_n`` colours of
-    :func:`cyclic_colors`.
+    ``cyclic_colors``.
 
     Parameters
     ----------

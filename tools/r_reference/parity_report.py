@@ -201,6 +201,20 @@ def main(directory: Path) -> None:
             "identical" if list(gocc.var_names) == table("pca_cc_genes_subset")["gene"].tolist()
             else "differs")  # fmt: skip
 
+        if "position_new_reference" in cases:
+            new_ref = pc.get_rotation(gocc, "PCA").iloc[:, :2]
+            r_rot2 = table("pca_cc_genes_rotation").set_index("gene").iloc[:, :2]
+            signs2 = np.sign((new_ref.to_numpy() * r_rot2.loc[new_ref.index].to_numpy()).sum(0))
+            theta2 = pc.estimate_cycle_position(X, gene_names=adata.var_names, ref=new_ref * signs2)
+            expected = table("position_new_reference")["tricyclePosition"].to_numpy()
+            add("Position θ on the re-learned reference", "estimate_cycle_position(x, ref.m = new)",
+                float(np.abs(np.angle(np.exp(1j * (theta2 - expected)))).max()))  # fmt: skip
+    if "human_ensembl" in stage_ref.columns:
+        ids = table("pseudo_human_ensembl")["gname"].tolist()
+        add("Schwabe stage, human Ensembl IDs", "species = 'human'",
+            same_labels(pc.estimate_schwabe_stage(X, gene_names=ids, species="human"),
+                        stage_ref["human_ensembl"]))  # fmt: skip
+
     packages = manifest["packages"]
     print(f"Reference: tricycle {packages['tricycle']}, {manifest['r_version']}; "
           f"pycycle {pc.__version__}, NumPy {np.__version__}.\n")  # fmt: skip

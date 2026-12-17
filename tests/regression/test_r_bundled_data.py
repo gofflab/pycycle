@@ -50,3 +50,20 @@ def test_neuro_ref_matches_r_rotation(r_ref):
 
 def test_example_cells_match_r(adata, r_ref):
     assert list(adata.obs_names) == r_ref.table("position")["cell"].tolist()
+
+
+def test_annotation_snapshots_share_org_db_versions(r_ref):
+    """The bundled annotation comes from the org.db releases R used for the reference."""
+    annotation = pc.datasets.data_manifest()["provenance"]["annotation"]
+    packages = r_ref.manifest["packages"]
+    for species, package in (("mouse", "org.Mm.eg.db"), ("human", "org.Hs.eg.db")):
+        if packages.get(package) is None:
+            pytest.skip(f"{package} was not installed when the reference was generated")
+        assert annotation[species]["version"] == packages[package]
+
+
+def test_go_cell_cycle_snapshot_matches_r(adata, r_ref):
+    """Genes selected through the GO snapshot are those R selects through org.Mm.eg.db."""
+    expected = r_ref.table("pca_cc_genes_subset")["gene"].tolist()
+    go = set(pc.datasets.go_cell_cycle_genes("mouse"))
+    assert [g for g in adata.var_names if g in go] == expected

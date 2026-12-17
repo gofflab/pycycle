@@ -21,26 +21,26 @@ The public API mirrors the exported functions of the R package:
 =================================  ====================================
 pycycle                            tricycle (R)
 =================================  ====================================
-:func:`project_cycle_space`        ``project_cycle_space``
-:func:`estimate_cycle_position`    ``estimate_cycle_position``
-:func:`estimate_schwabe_stage`     ``estimate_Schwabe_stage``
-:func:`fit_periodic_loess`         ``fit_periodic_loess``
-:func:`diagnose_totalumi`          ``diagnose_totalumi``
-:func:`run_pca_cc_genes`           ``run_pca_cc_genes``
-:func:`plot_emb_circle_scale`      ``plot_emb_circle_scale``
-:func:`plot_ccposition_den`        ``plot_ccposition_den``
-:func:`circle_scale_legend`        ``circle_scale_legend``
+``project_cycle_space``        ``project_cycle_space``
+``estimate_cycle_position``    ``estimate_cycle_position``
+``estimate_schwabe_stage``     ``estimate_Schwabe_stage``
+``fit_periodic_loess``         ``fit_periodic_loess``
+``diagnose_totalumi``          ``diagnose_totalumi``
+``run_pca_cc_genes``           ``run_pca_cc_genes``
+``plot_emb_circle_scale``      ``plot_emb_circle_scale``
+``plot_ccposition_den``        ``plot_ccposition_den``
+``circle_scale_legend``        ``circle_scale_legend``
 =================================  ====================================
 
 Sub-packages
 ------------
-:mod:`pycycle.tl`
+``pycycle.tl``
     Analysis functions (AnnData or array input).
-:mod:`pycycle.pl`
+``pycycle.pl``
     Plotting functions (matplotlib).
-:mod:`pycycle.core`
+``pycycle.core``
     Array-level algorithms, for building new methods.
-:mod:`pycycle.datasets`
+``pycycle.datasets``
     The reference and example data of the R package.
 """
 

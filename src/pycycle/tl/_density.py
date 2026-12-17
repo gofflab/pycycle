@@ -18,7 +18,7 @@ from ..exceptions import PycycleWarning
 
 @dataclass(frozen=True)
 class PositionDensity:
-    """Densities computed by :func:`ccposition_density`.
+    """Densities computed by ``ccposition_density``.
 
     Attributes
     ----------
@@ -66,7 +66,7 @@ def ccposition_density(
 
     This is the numerical part of ``tricycle::plot_ccposition_den`` (Zheng et
     al., 2022), exposed separately so the densities can be reused or plotted
-    with other tools. :func:`pycycle.plot_ccposition_den` draws the result.
+    with other tools. ``pycycle.plot_ccposition_den`` draws the result.
 
     Parameters
     ----------
@@ -77,7 +77,7 @@ def ccposition_density(
         Cells with a missing value contribute to the overall density only.
     bw
         Concentration parameter of the von Mises kernel; see
-        :func:`pycycle.core.vonmises_density`.
+        ``pycycle.core.vonmises_density``.
     weighted
         Scale the density of each group by its share of (non-missing) cells.
     n

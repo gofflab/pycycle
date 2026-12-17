@@ -1,13 +1,13 @@
 """Array-level implementations of the tricycle algorithms.
 
-The functions in :mod:`pycycle.core` operate on plain NumPy / SciPy / pandas
-objects and know nothing about :class:`~anndata.AnnData`. They are the
+The functions in ``pycycle.core`` operate on plain NumPy / SciPy / pandas
+objects and know nothing about ``anndata.AnnData``. They are the
 numerical heart of the package: every one of them is a line-by-line port of
 the corresponding internal R function of tricycle (Zheng et al., 2022) and is
 covered by regression tests against output of the R package.
 
 Most users should prefer the high-level functions exported from the top-level
-:mod:`pycycle` namespace. Use :mod:`pycycle.core` when building new methods on
+``pycycle`` namespace. Use ``pycycle.core`` when building new methods on
 top of the tricycle primitives.
 
 .. note::

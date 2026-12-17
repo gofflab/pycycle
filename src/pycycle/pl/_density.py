@@ -36,7 +36,7 @@ def plot_ccposition_den(
 
     Python counterpart of ``tricycle::plot_ccposition_den`` (Zheng et al.,
     2022). Densities are estimated with a von Mises kernel
-    (:func:`pycycle.ccposition_density`) and drawn in Cartesian or polar
+    (``pycycle.ccposition_density``) and drawn in Cartesian or polar
     coordinates. Coloured lines are the levels of ``color_var``; the dashed
     black line is the marginal density of all cells.
 
@@ -71,7 +71,7 @@ def plot_ccposition_den(
     ax
         Existing axes to draw on (polar if ``type="circular"``).
     **line_kwargs
-        Passed to :meth:`matplotlib.axes.Axes.plot`.
+        Passed to ``matplotlib.axes.Axes.plot``.
 
     Returns
     -------

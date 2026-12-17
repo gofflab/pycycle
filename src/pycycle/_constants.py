@@ -15,7 +15,7 @@ EMBEDDING_KEY: Final = "tricycleEmbedding"
 POSITION_KEY: Final = "tricyclePosition"
 #: ``adata.obs`` key of the discrete Schwabe stage (R: ``x$CCStage``).
 STAGE_KEY: Final = "CCStage"
-#: ``adata.obsm`` key used by :func:`pycycle.run_pca_cc_genes` (R: ``reducedDim(x, "PCA")``).
+#: ``adata.obsm`` key used by ``pycycle.run_pca_cc_genes`` (R: ``reducedDim(x, "PCA")``).
 PCA_KEY: Final = "PCA"
 
 #: Gene Ontology term used to select cell cycle genes when learning a new reference.

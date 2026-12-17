@@ -38,15 +38,15 @@ def estimate_schwabe_stage(
     re-implementation, with a small modification that reduces the number of
     unassigned cells, of the stage assignment of Schwabe et al. (2020), and is
     provided for convenience only. If you use it, please cite Schwabe et al.
-    For the tricycle method use :func:`pycycle.estimate_cycle_position`.
+    For the tricycle method use ``pycycle.estimate_cycle_position``.
 
     Cells are assigned by comparing z-scores of the mean expression of stage
-    marker genes; see :func:`pycycle.core.schwabe_stage` for details.
+    marker genes; see ``pycycle.core.schwabe_stage`` for details.
 
     Parameters
     ----------
     data
-        :class:`~anndata.AnnData`, or a cells x genes DataFrame / array of
+        ``anndata.AnnData``, or a cells x genes DataFrame / array of
         **log-expression** values.
     layer
         AnnData layer with log-expression values. ``None`` uses ``adata.X``.
@@ -58,7 +58,7 @@ def estimate_schwabe_stage(
         Custom marker genes for each stage, as a mapping from stage name to
         gene identifiers in cell cycle order (R: ``cycleGene.l``). The
         identifiers must be of the same type as those of the data. Defaults to
-        :func:`pycycle.datasets.revelio_gene_list` (human gene symbols).
+        ``pycycle.datasets.revelio_gene_list`` (human gene symbols).
     gene_names
         Alternative gene identifiers for the data (R: ``gname``): a column of
         ``adata.var`` or a sequence with one entry per gene.
@@ -88,7 +88,7 @@ def estimate_schwabe_stage(
     anndata.AnnData, pandas.Categorical or None
         * AnnData input: ``None`` (stages are written to
           ``adata.obs[key_added]``), or the modified copy if ``copy=True``.
-        * Otherwise: a :class:`pandas.Categorical` with one entry per cell.
+        * Otherwise: a ``pandas.Categorical`` with one entry per cell.
 
         Unassignable cells are missing (``NaN``). With the default gene list
         the categories are ``G1.S``, ``S``, ``G2``, ``G2.M``, ``M.G1``.

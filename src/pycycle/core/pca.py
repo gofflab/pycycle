@@ -16,7 +16,7 @@ from scipy import sparse
 
 @dataclass(frozen=True)
 class PCAResult:
-    """Result of :func:`pca_top_variable`.
+    """Result of ``pca_top_variable``.
 
     Attributes
     ----------

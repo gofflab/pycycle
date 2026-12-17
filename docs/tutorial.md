@@ -220,30 +220,56 @@ term *cell cycle* (GO:0007049), inspect the components, and use the loadings
 of the two that capture the cell cycle as `ref`.
 
 ```python
-gocc = pc.run_pca_cc_genes(adata)  # a new AnnData, GO cell cycle genes only
-new_ref = pc.get_rotation(gocc, "PCA").iloc[:, :2]  # loadings of PC1 and PC2
+gocc = pc.run_pca_cc_genes(adata)  # a new AnnData restricted to the GO cell cycle genes
+new_ref = pc.get_rotation(gocc, "PCA").iloc[:, :2].copy()  # loadings of PC1 and PC2
+```
+
+```text
+559 out of 1712 Gene Ontology cell cycle (GO:0007049) genes found in your data.
+```
+
+!!! warning "Orient the components before using them"
+    The sign of a principal component is arbitrary. A flipped PC1 or PC2
+    reverses the direction in which θ runs, so that the cycle appears to go
+    backwards. This is true of the R package as well: there the solver starts
+    from a random vector, and the signs change with the random seed. Always
+    check a newly learned reference, either against marker genes or, as here,
+    against the default reference.
+
+```python
+import numpy as np
+
+default_ref = pc.datasets.neuro_ref().set_index("ensembl")
+shared = new_ref.index.intersection(default_ref.index)
+for new, old in (("PC1", "pc1.rot"), ("PC2", "pc2.rot")):
+    if np.corrcoef(new_ref.loc[shared, new], default_ref.loc[shared, old])[0, 1] < 0:
+        new_ref[new] *= -1
 
 pc.estimate_cycle_position(
     adata, ref=new_ref, embedding_key="tricycleEmbedding2", key_added="tricyclePosition2"
 )
 pc.circular_correlation(adata.obs["tricyclePosition"], adata.obs["tricyclePosition2"])
+# 0.966
 ```
 
-`run_pca_cc_genes` needs to know which genes carry the GO term. It takes them
-from the annotation snapshot bundled with pycycle when one is available (see
-[Bundled data](data.md#annotation-snapshots)), or from the `cc_genes`
-argument, which accepts any collection of gene identifiers and lets you use a
+![Positions from the default and the re-learned reference](img/new_reference.png)
+
+The positions from the reference learned on these 400 cells agree closely with
+those from the built-in reference, as in the vignette.
+
+By default `run_pca_cc_genes` takes the GO gene set from a snapshot of
+`org.Mm.eg.db` or `org.Hs.eg.db` bundled with pycycle (see
+[Bundled data](data.md#annotation-snapshots)). The `cc_genes` argument
+accepts any collection of gene identifiers instead, which lets you use a
 current or organism-specific annotation:
 
 ```python
 gocc = pc.run_pca_cc_genes(adata, cc_genes=my_cell_cycle_ensembl_ids)
 ```
 
-Two cautions from the tricycle authors apply. If the data contain batches,
+One more caution from the tricycle authors: if the data contain batches,
 remove batch effects *before* this PCA (in contrast to projection, where you
-should not), and then expect to recentre the embedding. And the sign and order
-of principal components are arbitrary: a flipped PC1 or PC2 reverses the
-direction of θ, so always check marker genes on a newly learned reference.
+should not), and then expect to recentre the embedding.
 
 ## Working with scanpy
 

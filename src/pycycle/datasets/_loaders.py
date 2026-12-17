@@ -34,7 +34,7 @@ def neuro_ref() -> pd.DataFrame:
 
     This is the default reference projection matrix of tricycle, learned by
     Zheng et al. (2022) from the mouse neurosphere dataset. It is used
-    automatically by :func:`pycycle.project_cycle_space` when no custom
+    automatically by ``pycycle.project_cycle_space`` when no custom
     reference is supplied, so most users never need to call this function.
 
     Returns
@@ -172,7 +172,7 @@ def go_cell_cycle_genes(species: str = "mouse", gene_type: str = "ensembl") -> l
     This is a frozen snapshot of what the R implementation obtains at run time
     from ``AnnotationDbi::select(org.Mm.eg.db, keytype = "GOALL",
     keys = "GO:0007049", columns = gene_type)`` (or ``org.Hs.eg.db`` for
-    human). The annotation release is recorded in :func:`data_manifest`.
+    human). The annotation release is recorded in ``data_manifest``.
 
     Parameters
     ----------
@@ -190,9 +190,8 @@ def go_cell_cycle_genes(species: str = "mouse", gene_type: str = "ensembl") -> l
     species = check_species(species)
     gene_type = check_gene_type(gene_type)
     table = _go_cell_cycle_table(species)
-    values = table[gene_type.upper()]
-    values = values[values != ""]
-    return list(pd.unique(values))
+    values = table.loc[table["type"] == gene_type.upper(), "gene"]
+    return list(pd.unique(values[values != ""]))
 
 
 @cache
@@ -208,7 +207,7 @@ def ensembl_to_symbol(species: str = "mouse") -> pd.Series:
     A frozen snapshot of ``AnnotationDbi::mapIds(org.*.eg.db, keys, "SYMBOL",
     "ENSEMBL", multiVals = "first")``. To keep the package small the snapshot
     is restricted to the genes pycycle can ever use, namely those whose symbol
-    appears in :func:`neuro_ref` or :func:`revelio_gene_list`; this restriction
+    appears in ``neuro_ref`` or ``revelio_gene_list``; this restriction
     cannot change any result (see the *Bundled data* page of the documentation).
 
     Parameters

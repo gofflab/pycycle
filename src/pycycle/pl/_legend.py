@@ -34,7 +34,7 @@ def circle_scale_legend(
     2022): a donut whose angle encodes θ (0 at three o'clock, increasing
     counter-clockwise) with an arrow indicating the direction of cell cycle
     progression. Use the same ``hue_colors`` / ``hue_n`` / ``alpha`` as in
-    :func:`pycycle.plot_emb_circle_scale`.
+    ``pycycle.plot_emb_circle_scale``.
 
     Parameters
     ----------

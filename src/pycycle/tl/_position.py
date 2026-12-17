@@ -31,13 +31,13 @@ def estimate_cycle_position(
     θ is the polar angle of each cell in the cell cycle embedding, i.e. the
     angle formed by PC1 and PC2 around ``(center_pc1, center_pc2)``. If the
     embedding does not exist yet it is computed first with
-    :func:`pycycle.project_cycle_space`.
+    ``pycycle.project_cycle_space``.
 
     Parameters
     ----------
     data
-        :class:`~anndata.AnnData`, or a cells x genes DataFrame / array of
-        **log-expression** values (see :func:`pycycle.project_cycle_space`).
+        ``anndata.AnnData``, or a cells x genes DataFrame / array of
+        **log-expression** values (see ``pycycle.project_cycle_space``).
     layer
         AnnData layer with log-expression values, used only if a projection
         has to be computed. ``None`` uses ``adata.X``.
@@ -53,7 +53,7 @@ def estimate_cycle_position(
         For AnnData input, return a modified copy instead of updating
         ``data`` in place.
     **project_kwargs
-        Passed to :func:`pycycle.project_cycle_space` when a projection is
+        Passed to ``pycycle.project_cycle_space`` when a projection is
         computed (``ref``, ``gene_names``, ``gene_type``, ``species``,
         ``ensembl_to_symbol``).
 

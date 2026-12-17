@@ -90,10 +90,15 @@ Two further checks close the loop:
 | `circular::cor.circular` (vignette) | circular correlation of two position vectors | `test_r_density_palette.py` |
 | bundled data | digests, reference matrix, cell order, version consistency | `test_r_bundled_data.py` |
 
-Cases that need `org.Mm.eg.db` or `org.Hs.eg.db` are generated only when those
-packages are installed in the R environment; the manifest lists any case that
-was skipped, the corresponding tests skip with the reason, and the table below
-names them.
+The committed reference contains every case (52 tables). Cases that need
+`org.Mm.eg.db` or `org.Hs.eg.db` are generated only when those packages are
+installed in the R environment; if you regenerate without them, the manifest
+lists the cases that were skipped and the corresponding tests skip with the
+reason.
+
+For the annotation-dependent cases, R used the complete annotation databases
+while pycycle used its bundled snapshots, so these tests also verify the
+snapshots.
 
 ## What was measured
 
@@ -164,6 +169,9 @@ solver (after `set.seed(100)`) and once with `BSPARAM = ExactParam()`.
 | pycycle vs R exact solver, all 20 components | of order 10⁻¹³ |
 | pycycle vs R default solver, PC1 and PC2 | of order 10⁻¹⁴ |
 | pycycle vs R default solver, all 20 components | of order 10⁻⁵ |
+| `run_pca_cc_genes`, PC1 and PC2 | of order 10⁻¹⁴ |
+| `run_pca_cc_genes`, all 20 components | of order 10⁻⁵ |
+| `run_pca_cc_genes`, genes retained | identical |
 
 The last line measures the approximation error of IRLBA in R, not a
 discrepancy in pycycle: pycycle and R's exact solver agree on all components.
@@ -171,10 +179,27 @@ The two leading components, which are the ones used as a reference embedding,
 agree to round-off in every comparison. The selection of the most variable
 genes, and its order, is identical.
 
-The sign of a principal component is arbitrary in any implementation. The
-tests align signs before comparing, and the documentation of
-`run_pca_cc_genes` repeats the tricycle authors' advice to check the direction
-of θ on a newly learned reference.
+### Signs of the components
+
+The sign of a principal component is arbitrary in any implementation, and in
+R it is not even stable: because the solver starts from a random vector,
+repeating `run_pca_cc_genes(neurosphere_example)` under different seeds flips
+the signs of the leading components.
+
+| `set.seed` | 100 | 1 | 2 | 3 | 42 | 2022 | 7 | 99 |
+|---|---|---|---|---|---|---|---|---|
+| sign of PC1 relative to seed 100 | + | − | + | − | + | + | + | − |
+| sign of PC2 relative to seed 100 | + | + | − | + | + | − | + | − |
+
+A flipped PC1 or PC2 reverses the direction of θ computed on that reference.
+No port can therefore "match R" in sign, and the tests align signs with the
+reference run before comparing. After alignment, θ on the re-learned reference
+agrees with R to round-off (last rows of the table above). pycycle's exact
+solver is deterministic for a given LAPACK, which removes the seed dependence
+but not the arbitrariness: on this dataset its PC1 has the opposite sign to
+R's run with seed 100. The [tutorial](tutorial.md#learning-a-new-reference)
+shows how to orient a new reference, following the tricycle authors' advice to
+check the direction of θ whenever a reference is learned.
 
 ## What is not covered
 

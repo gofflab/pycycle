@@ -57,7 +57,8 @@ Notes on the generator:
 
 ## Rebuilding the bundled data
 
-Needed only when the data objects of the R package change.
+Needed only when the data objects of the R package change, or to move the
+annotation snapshots to a newer Bioconductor release.
 
 ```bash
 Rscript tools/r_reference/export_package_data.R /tmp/tricycle_export

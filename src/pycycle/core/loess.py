@@ -1,10 +1,10 @@
 """Local regression (loess) and its periodic variant.
 
-:func:`periodic_loess` is a port of the numerical part of
+``periodic_loess`` is a port of the numerical part of
 ``fit_periodic_loess`` from ``R/fit_periodic_loess.R`` of tricycle (Zheng et
 al., 2022).
 
-The fits are computed by :mod:`skmisc.loess` (scikit-misc), which wraps the
+The fits are computed by ``skmisc.loess`` (scikit-misc), which wraps the
 same ``lowesd``/``dloess`` Fortran routines of Cleveland, Grosse and Shyu that
 underlie ``stats::loess`` in R. With identical settings the two agree to
 floating-point round-off (about 1e-14); this is asserted by the regression
@@ -33,7 +33,7 @@ class LoessFit:
     residuals
         ``y - fitted``.
     model
-        The underlying :class:`skmisc.loess.loess` object.
+        The underlying ``skmisc.loess.loess`` object.
     """
 
     fitted: np.ndarray
@@ -77,7 +77,7 @@ def loess_fit(
         Ignored for ``family="gaussian"``. (The underlying C library counts
         only the re-weighted fits; the translation is done here.)
     **loess_kwargs
-        Further options understood by :class:`skmisc.loess.loess`; they have
+        Further options understood by ``skmisc.loess.loess``; they have
         the same names and defaults as in R (``surface="interpolate"``,
         ``statistics="approximate"``, ``cell=0.2``, ``normalize=True``,
         ``weights=None``, ...).
@@ -118,7 +118,7 @@ def loess_fit(
 
 @dataclass(frozen=True)
 class PeriodicLoessFit:
-    """Result of :func:`periodic_loess` / :func:`pycycle.fit_periodic_loess`.
+    """Result of ``periodic_loess`` / ``pycycle.fit_periodic_loess``.
 
     The attributes correspond to the elements of the list returned by the R
     function ``fit_periodic_loess``.
@@ -137,7 +137,7 @@ class PeriodicLoessFit:
     loess
         The fitted loess object on the three-period data (R: ``loess.o``).
     fig
-        A :class:`matplotlib.figure.Figure` when plotting was requested,
+        A ``matplotlib.figure.Figure`` when plotting was requested,
         otherwise ``None`` (R: ``fig``).
     """
 
@@ -182,7 +182,7 @@ def periodic_loess(
         Number of equally spaced θ values in ``[0, 2π]`` at which the fitted
         curve is evaluated for ``pred_df``.
     **loess_kwargs
-        Passed to :func:`loess_fit` (e.g. ``degree``, ``family``), mirroring
+        Passed to ``loess_fit`` (e.g. ``degree``, ``family``), mirroring
         the ``...`` argument of the R function.
 
     Returns

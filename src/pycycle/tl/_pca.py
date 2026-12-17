@@ -34,7 +34,7 @@ def run_pca_cc_genes(
     (GO:0007049), the ``n_top`` most variable of them are mean-centred, and an
     exact PCA is computed (as by ``scater::runPCA`` in R). The first two
     columns of the resulting rotation matrix can serve as a custom reference
-    for :func:`pycycle.project_cycle_space`.
+    for ``pycycle.project_cycle_space``.
 
     Parameters
     ----------
@@ -52,7 +52,7 @@ def run_pca_cc_genes(
         ``"mouse"`` or ``"human"``.
     cc_genes
         Custom cell cycle gene set replacing the GO list. By default the
-        bundled snapshot :func:`pycycle.datasets.go_cell_cycle_genes` of
+        bundled snapshot ``pycycle.datasets.go_cell_cycle_genes`` of
         ``org.Mm.eg.db`` / ``org.Hs.eg.db`` is used (R: ``AnnotationDb``).
     n_top
         Number of most variable cell cycle genes used for PCA (R: ``ntop``).
@@ -72,7 +72,7 @@ def run_pca_cc_genes(
         ``uns[key_added]``
             ``rotation`` (genes x components), ``genes``, ``dims``,
             ``variance`` (R: ``varExplained``) and ``variance_ratio_percent``
-            (R: ``percentVar``). Use :func:`pycycle.get_rotation` to obtain
+            (R: ``percentVar``). Use ``pycycle.get_rotation`` to obtain
             the rotation as a DataFrame.
 
     Notes
@@ -80,7 +80,7 @@ def run_pca_cc_genes(
     The signs of principal components are not determined (in R or Python).
     If PC1 or PC2 of a re-learned reference is flipped, θ is mirrored or
     shifted by π relative to the default reference; compare positions with
-    :func:`pycycle.core.circular_correlation` and orient the reference using
+    ``pycycle.core.circular_correlation`` and orient the reference using
     known marker genes.
 
     Batch-corrected references (the Seurat-based workflow sketched in the R

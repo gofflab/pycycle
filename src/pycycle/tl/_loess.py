@@ -60,7 +60,7 @@ def fit_periodic_loess(
     hue_colors
         Colours for the levels of ``color_vars`` (R: ``hue.colors``).
     ax
-        Existing :class:`matplotlib.axes.Axes` to draw on when ``plot=True``.
+        Existing ``matplotlib.axes.Axes`` to draw on when ``plot=True``.
     **loess_kwargs
         Further arguments for the loess fit, as accepted by R's
         ``stats::loess`` (``degree``, ``family``, ``iterations``, ...).

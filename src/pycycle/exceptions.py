@@ -10,7 +10,7 @@ class PycycleWarning(UserWarning):
 class DiagnosticWarning(PycycleWarning):
     """A diagnostic check suggests that the inferred positions may be unreliable.
 
-    Emitted by :func:`pycycle.diagnose_totalumi`, mirroring the ``warning()``
+    Emitted by ``pycycle.diagnose_totalumi``, mirroring the ``warning()``
     calls of the R implementation.
     """
 

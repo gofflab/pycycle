@@ -76,10 +76,10 @@ def plot_emb_circle_scale(
         Axis labels; default to the embedding name and dimension.
     hue_colors, hue_n
         Anchors and resolution of the cyclic colour scale; see
-        :func:`pycycle.pl.cyclic_cmap`.
+        ``pycycle.pl.cyclic_cmap``.
     plot_legend
         Add a (linear) colour bar. The authors recommend the cyclic legend
-        from :func:`pycycle.circle_scale_legend` instead.
+        from ``pycycle.circle_scale_legend`` instead.
     ax
         Existing axes to draw on (only without ``facet_by``).
 

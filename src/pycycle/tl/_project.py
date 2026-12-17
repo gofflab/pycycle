@@ -88,8 +88,8 @@ def project_cycle_space(
     data
         **Log-transformed, library-size-normalised** expression. One of
 
-        * :class:`~anndata.AnnData` (cells x genes);
-        * :class:`pandas.DataFrame` with cells as rows and genes as columns;
+        * ``anndata.AnnData`` (cells x genes);
+        * ``pandas.DataFrame`` with cells as rows and genes as columns;
         * a NumPy array or SciPy sparse matrix (cells x genes) together with
           ``gene_names``.
 
@@ -101,7 +101,7 @@ def project_cycle_space(
         Custom reference rotation matrix: a DataFrame with genes as index and
         embedding dimensions as columns (R: ``ref.m``). Its index must use the
         same identifiers as the data. If omitted, the built-in neurosphere
-        reference :func:`pycycle.datasets.neuro_ref` is used.
+        reference ``pycycle.datasets.neuro_ref`` is used.
     gene_names
         Alternative gene identifiers for the data (R: ``gname``): the name of
         a column of ``adata.var``, or a sequence with one entry per gene. By
@@ -115,12 +115,12 @@ def project_cycle_space(
         Only used for ``species="human"`` with ``gene_type="ensembl"`` and the
         built-in reference: a mapping from human Ensembl IDs to gene symbols
         (R: ``AnnotationDb``). Defaults to the bundled snapshot of
-        ``org.Hs.eg.db`` (:func:`pycycle.datasets.ensembl_to_symbol`).
+        ``org.Hs.eg.db`` (``pycycle.datasets.ensembl_to_symbol``).
     key_added
         For AnnData input, the ``adata.obsm`` key under which the embedding is
         stored (R: ``name``). The rotation actually used is stored in
         ``adata.uns[key_added]`` and can be retrieved with
-        :func:`pycycle.get_rotation`.
+        ``pycycle.get_rotation``.
     copy
         For AnnData input, return a modified copy instead of updating
         ``data`` in place.
@@ -186,8 +186,8 @@ def get_rotation(adata: AnnData, key: str = EMBEDDING_KEY) -> pd.DataFrame:
     """Return the rotation matrix stored alongside an embedding.
 
     Counterpart of ``attr(reducedDim(sce, key), "rotation")`` in R. Works for
-    embeddings created by :func:`project_cycle_space` and
-    :func:`run_pca_cc_genes`; the result can be passed as ``ref=`` to project
+    embeddings created by ``project_cycle_space`` and
+    ``run_pca_cc_genes``; the result can be passed as ``ref=`` to project
     other datasets.
 
     Parameters

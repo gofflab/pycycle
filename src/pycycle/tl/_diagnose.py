@@ -22,9 +22,9 @@ _SHIFT_HINT = (
 
 @dataclass(frozen=True)
 class TotalUMIDiagnosis(PeriodicLoessFit):
-    """Result of :func:`pycycle.diagnose_totalumi`.
+    """Result of ``pycycle.diagnose_totalumi``.
 
-    Extends :class:`pycycle.core.PeriodicLoessFit` (the value returned by the
+    Extends ``pycycle.core.PeriodicLoessFit`` (the value returned by the
     R function) with the quantities on which the diagnostic is based.
 
     Attributes
@@ -75,7 +75,7 @@ def diagnose_totalumi(
     half of it at M phase; if the fitted curve does not show this, or if more
     than half of the cells fall between 0.5π and 1.8π, most cells are probably
     not cycling and the default embedding centre ``(0, 0)`` may be
-    inappropriate. A :class:`pycycle.exceptions.DiagnosticWarning` is issued
+    inappropriate. A ``pycycle.exceptions.DiagnosticWarning`` is issued
     in that case.
 
     Parameters
@@ -86,7 +86,7 @@ def diagnose_totalumi(
         Total UMI count of each cell (**not** log-transformed).
     span, length_out, plot, fig_title, point_size, point_alpha, line_size, \
 line_alpha, x_lab, y_lab, ax, **loess_kwargs
-        As in :func:`pycycle.fit_periodic_loess`. Note that ``plot`` defaults
+        As in ``pycycle.fit_periodic_loess``. Note that ``plot`` defaults
         to ``True`` here, as in R.
 
     Returns

@@ -2,10 +2,10 @@
 
 Each function is the Python counterpart of the exported R function of the
 same name in tricycle (Zheng et al., 2022) and accepts either an
-:class:`~anndata.AnnData` (results are stored in the object, as with a
+``anndata.AnnData`` (results are stored in the object, as with a
 ``SingleCellExperiment`` in R) or plain matrices (results are returned).
 
-All functions here are also available from the top-level :mod:`pycycle`
+All functions here are also available from the top-level ``pycycle``
 namespace.
 """
 

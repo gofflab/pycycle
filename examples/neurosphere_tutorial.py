@@ -93,22 +93,28 @@ pc.plot_ccposition_den(
 save(fig, "density.png")
 
 # 9. Learn a new reference from GO cell cycle genes --------------------------
-try:
-    gocc = pc.run_pca_cc_genes(adata)
-except FileNotFoundError as err:  # annotation snapshot not bundled
-    print(f"Skipping run_pca_cc_genes: {err}")
-else:
-    new_ref = pc.get_rotation(gocc, "PCA").iloc[:, :2]
-    pc.estimate_cycle_position(
-        adata, ref=new_ref, embedding_key="tricycleEmbedding2", key_added="tricyclePosition2"
-    )
-    rho = pc.circular_correlation(theta, adata.obs["tricyclePosition2"])
-    print(f"circular correlation between default and re-learned positions: {rho:.3f}")
-    fig, ax = plt.subplots(figsize=(4, 3.6), layout="constrained")
-    ax.scatter(theta, adata.obs["tricyclePosition2"], s=6, color="black", alpha=0.6, linewidths=0)
-    ticks = np.arange(5) * np.pi / 2
-    labels = ["0", "0.5π", "π", "1.5π", "2π"]
-    ax.set(xticks=ticks, yticks=ticks, xticklabels=labels, yticklabels=labels,
-           xlabel="Original θ", ylabel="New θ",
-           title=f"Comparison of two θ (n={adata.n_obs})")  # fmt: skip
-    save(fig, "new_reference.png")
+gocc = pc.run_pca_cc_genes(adata)  # new AnnData restricted to GO:0007049 genes
+new_ref = pc.get_rotation(gocc, "PCA").iloc[:, :2].copy()
+
+# The sign of a principal component is arbitrary (in R it even changes with the
+# random seed), and a flipped PC reverses the direction of theta. Orient the new
+# components like the default reference before using them.
+default_ref = pc.datasets.neuro_ref().set_index("ensembl")
+shared = new_ref.index.intersection(default_ref.index)
+for new, old in (("PC1", "pc1.rot"), ("PC2", "pc2.rot")):
+    if np.corrcoef(new_ref.loc[shared, new], default_ref.loc[shared, old])[0, 1] < 0:
+        new_ref[new] *= -1
+
+pc.estimate_cycle_position(
+    adata, ref=new_ref, embedding_key="tricycleEmbedding2", key_added="tricyclePosition2"
+)
+rho = pc.circular_correlation(theta, adata.obs["tricyclePosition2"])
+print(f"circular correlation between default and re-learned positions: {rho:.3f}")
+fig, ax = plt.subplots(figsize=(4, 3.6), layout="constrained")
+ax.scatter(theta, adata.obs["tricyclePosition2"], s=6, color="black", alpha=0.6, linewidths=0)
+ticks = np.arange(5) * np.pi / 2
+labels = ["0", "0.5π", "π", "1.5π", "2π"]
+ax.set(xticks=ticks, yticks=ticks, xticklabels=labels, yticklabels=labels,
+       xlabel="Original θ", ylabel="New θ",
+       title=f"Comparison of two θ (n={adata.n_obs})")  # fmt: skip
+save(fig, "new_reference.png")

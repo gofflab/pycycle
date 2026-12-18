@@ -1,0 +1,10 @@
+# Check text files out with LF on every platform. The bundled data and the R
+# reference are verified by SHA-256 digest and compared byte for byte, so a
+# CRLF conversion on Windows would alter them.
+* text=auto eol=lf
+
+src/pycycle/datasets/data/** text eol=lf
+src/pycycle/datasets/data/**/*.npz binary
+tests/fixtures/r_reference/** text eol=lf
+tests/fixtures/r_reference/*.csv linguist-generated=true
+docs/img/*.png binary

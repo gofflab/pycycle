@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+title: "pycycle: a Python port of tricycle"
+message: >-
+  pycycle is a re-implementation of the R/Bioconductor package tricycle. It
+  adds no new methodology. If you use it, please cite the original tricycle
+  publication (given below as the preferred citation).
+type: software
+license: GPL-3.0-only
+repository-code: "https://github.com/gofflab/pycycle"
+abstract: >-
+  Python port of tricycle (Transferable Representation and Inference of Cell
+  Cycle), which infers a continuous cell cycle position from single-cell
+  RNA-seq data by projection into a pre-learned cell cycle embedding.
+keywords:
+  - single-cell RNA-seq
+  - cell cycle
+  - transfer learning
+authors:
+  - name: "The pycycle contributors"
+references:
+  - type: software
+    title: "tricycle: Transferable Representation and Inference of cell cycle"
+    authors:
+      - family-names: Zheng
+        given-names: "Shijie C."
+    url: "https://bioconductor.org/packages/tricycle"
+    repository-code: "https://github.com/hansenlab/tricycle"
+    license: GPL-3.0-only
+preferred-citation:
+  type: article
+  title: "Universal prediction of cell cycle position using transfer learning"
+  authors:
+    - family-names: Zheng
+      given-names: "Shijie C."
+    - family-names: "Stein-O'Brien"
+      given-names: Genevieve
+    - family-names: Augustin
+      given-names: "Jonathan J."
+    - family-names: Slosberg
+      given-names: Jared
+    - family-names: Carosso
+      given-names: "Giovanni A."
+    - family-names: Winer
+      given-names: Briana
+    - family-names: Shin
+      given-names: Gloria
+    - family-names: Bjornsson
+      given-names: "Hans T."
+    - family-names: Goff
+      given-names: "Loyal A."
+    - family-names: Hansen
+      given-names: "Kasper D."
+  journal: "Genome Biology"
+  volume: 23
+  start: 41
+  year: 2022
+  doi: "10.1186/s13059-021-02581-y"

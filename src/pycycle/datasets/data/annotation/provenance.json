@@ -1,0 +1,25 @@
+{
+  "mouse": {
+    "package": "org.Mm.eg.db",
+    "version": "3.22.0",
+    "go_source_date": "2025-07-22",
+    "ensembl_source_date": "2025-Sep03",
+    "entrez_source_date": "2025-Sep24",
+    "n_go_cell_cycle_ensembl": 1712,
+    "n_go_cell_cycle_symbol": 1724,
+    "n_ensembl_symbol": 1042
+  },
+  "human": {
+    "package": "org.Hs.eg.db",
+    "version": "3.22.0",
+    "go_source_date": "2025-07-22",
+    "ensembl_source_date": "2025-Sep03",
+    "entrez_source_date": "2025-Sep24",
+    "n_go_cell_cycle_ensembl": 1895,
+    "n_go_cell_cycle_symbol": 1709,
+    "n_ensembl_symbol": 1192
+  },
+  "go_term": "GO:0007049",
+  "tricycle_version": "1.18.0",
+  "AnnotationDbi_version": "1.72.0"
+}

@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "source": "Bioconductor tricycle",
+    "tricycle_version": "1.18.0",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "exported": "2026-12-17",
+    "annotation": {
+      "mouse": {
+        "package": "org.Mm.eg.db",
+        "version": "3.22.0",
+        "go_source_date": "2025-07-22",
+        "ensembl_source_date": "2025-Sep03",
+        "entrez_source_date": "2025-Sep24",
+        "n_go_cell_cycle_ensembl": 1712,
+        "n_go_cell_cycle_symbol": 1724,
+        "n_ensembl_symbol": 1042
+      },
+      "human": {
+        "package": "org.Hs.eg.db",
+        "version": "3.22.0",
+        "go_source_date": "2025-07-22",
+        "ensembl_source_date": "2025-Sep03",
+        "entrez_source_date": "2025-Sep24",
+        "n_go_cell_cycle_ensembl": 1895,
+        "n_go_cell_cycle_symbol": 1709,
+        "n_ensembl_symbol": 1192
+      },
+      "go_term": "GO:0007049",
+      "tricycle_version": "1.18.0",
+      "AnnotationDbi_version": "1.72.0"
+    }
+  },
+  "files": {
+    "RevelioGeneList.json": "fc82b226ad970abddc9260f1e32db02e12685373967f103589e17f6486402b8f",
+    "annotation/ensembl_symbol_human.csv": "ae91c3eb010a16aa14bdef029c0cea7211fc64bdfd66620c218093cccf06ecf6",
+    "annotation/ensembl_symbol_mouse.csv": "77a77bb3bd977835af22b83085d2cb96d8e70cc030a10030c1ae03335ecb798f",
+    "annotation/go_cell_cycle_human.csv": "ee5c0c351fa24bfd019b7e8f65c4e791fbfbb8b52b6e948d3eb8524105976be5",
+    "annotation/go_cell_cycle_mouse.csv": "2dcca874d4f3f77392ea8851d0f7ed493b0db5b657fe89cf6886b3530c802cf0",
+    "neuroRef.csv": "97997f5ee057260f52717496f258b03fd1113bbafa67c2e225ec2aa25ad26639",
+    "neurosphere_example/counts.npz": "ae86a552c5a90fa0f61cd8f5968f77e4f94933b3dbe869f9320be88f806c14e1",
+    "neurosphere_example/logcounts.npz": "137c150d0282b76824c7ec591aab2176861bd6e7794b5087a6b3f965df43e6ee",
+    "neurosphere_example/obs.csv": "0d65cd088c7de57e5725588d64044fb1aaf4df27489b4eb39c8ee31a73e47615",
+    "neurosphere_example/var.csv": "e0a8f36e4248504fb098df6ef88e9431b8daba489e9512df1980818db2b011ab"
+  }
+}

@@ -8,7 +8,7 @@ import numpy as np
 from anndata import AnnData
 
 from .._constants import GO_CELL_CYCLE, PCA_KEY
-from .._io import get_expression, is_anndata
+from .._io import copy_anndata, get_expression, is_anndata
 from .._logging import logger
 from .._validation import check_gene_type, check_species
 from ..core._matrix import is_missing
@@ -122,7 +122,7 @@ def run_pca_cc_genes(
         )
     logger.info("%d out of %d %s genes found in your data.", gene_idx.size, len(cc_set), source)
 
-    sub = adata[:, gene_idx].copy()
+    sub = copy_anndata(adata[:, gene_idx])
     X = get_expression(sub, layer=layer).X
     result = pca_top_variable(X, n_top=n_top, n_comps=n_comps)
 

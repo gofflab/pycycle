@@ -8,7 +8,7 @@ import numpy as np
 from anndata import AnnData
 
 from .._constants import EMBEDDING_KEY, POSITION_KEY
-from .._io import ExpressionLike, is_anndata
+from .._io import ExpressionLike, copy_anndata, is_anndata
 from .._logging import logger
 from ..core.position import cycle_position
 from ._project import project_cycle_space
@@ -82,7 +82,7 @@ def estimate_cycle_position(
         projection = project_cycle_space(data, layer=layer, **project_kwargs)
         return cycle_position(projection.to_numpy(), center_pc1, center_pc2)  # type: ignore[union-attr]
 
-    adata: AnnData = data.copy() if copy else data
+    adata: AnnData = copy_anndata(data) if copy else data
     if embedding_key not in adata.obsm:
         logger.info(
             "The embedding %r does not exist in adata.obsm; project_cycle_space will be "

@@ -10,7 +10,7 @@ import pandas as pd
 from anndata import AnnData
 
 from .._constants import EMBEDDING_KEY
-from .._io import ExpressionLike, get_expression, is_anndata, map_gene_names
+from .._io import ExpressionLike, copy_anndata, get_expression, is_anndata, map_gene_names
 from .._logging import logger
 from .._validation import check_gene_type, check_species
 from ..core.projection import calc_projection, reference_rotation
@@ -166,7 +166,7 @@ def project_cycle_space(
         out.attrs["rotation"] = rotation
         return out
 
-    adata: AnnData = data.copy() if copy else data
+    adata: AnnData = copy_anndata(data) if copy else data
     adata.obsm[key_added] = projection
     adata.uns[key_added] = {
         "rotation": rotation.to_numpy(dtype=np.float64),

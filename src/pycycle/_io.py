@@ -31,6 +31,15 @@ def is_anndata(data: Any) -> bool:
     return isinstance(data, AnnData)
 
 
+def copy_anndata(adata: AnnData) -> AnnData:
+    """Return an in-memory copy of ``adata``, also when it is backed by a file.
+
+    ``AnnData.copy`` refuses file-backed objects (and views of them) unless a
+    new file name is given; those are loaded into memory instead.
+    """
+    return adata.to_memory() if adata.isbacked else adata.copy()
+
+
 def get_expression(
     data: ExpressionLike,
     *,

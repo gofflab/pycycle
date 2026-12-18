@@ -27,6 +27,25 @@ copy instead), like scanpy. Given a DataFrame or array, they return the result.
 | Position θ | `adata.obs["tricyclePosition"]` | `sce$tricyclePosition` |
 | Schwabe stage | `adata.obs["CCStage"]` | `sce$CCStage` |
 
+**Any valid AnnData.** The analysis functions take an `AnnData` as it is.
+The matrix may be dense, CSR, CSC or a SciPy sparse array, in single or double
+precision; the object may be a view, may have been read from an `.h5ad` file,
+or may be backed by one (`anndata.read_h5ad(path, backed="r")`). Results do not
+depend on the storage (single-precision input carries single-precision
+round-off), and everything pycycle stores survives `write_h5ad`. Two things
+are yours to state, because they cannot be read off the object reliably: which
+matrix holds the log-normalised expression (`layer`, default `adata.X`) and
+how genes are identified (`gene_names`, `gene_type`, `species`).
+
+```python
+import anndata as ad
+import pycycle as pc
+
+adata = ad.read_h5ad("my_data.h5ad")
+pc.estimate_cycle_position(adata, gene_type="symbol", species="human")
+adata.write_h5ad("my_data_with_theta.h5ad")
+```
+
 **Gene identifiers.** `gene_type` is `"ensembl"` or `"symbol"` (case
 insensitive, so the R spellings work), `species` is `"mouse"` or `"human"`.
 `gene_names` supplies identifiers other than `adata.var_names`, either as a

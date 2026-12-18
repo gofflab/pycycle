@@ -9,7 +9,7 @@ import pandas as pd
 from anndata import AnnData
 
 from .._constants import STAGE_KEY
-from .._io import ExpressionLike, get_expression, is_anndata, map_gene_names
+from .._io import ExpressionLike, copy_anndata, get_expression, is_anndata, map_gene_names
 from .._logging import logger
 from .._validation import check_gene_type, check_species
 from ..core._matrix import is_missing
@@ -144,6 +144,6 @@ def estimate_schwabe_stage(
     if not is_anndata(data):
         return stage
 
-    adata: AnnData = data.copy() if copy else data
+    adata: AnnData = copy_anndata(data) if copy else data
     adata.obs[key_added] = stage
     return adata if copy else None

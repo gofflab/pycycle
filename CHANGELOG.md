@@ -27,6 +27,9 @@ First release: a complete Python port of the R/Bioconductor package tricycle
   cycle gene sets and Ensembl-to-symbol maps), so that every call of the R
   package works without Bioconductor; each can be overridden (`cc_genes`,
   `ensembl_to_symbol`).
+- All analysis functions accept any valid AnnData directly: dense, CSR, CSC
+  or sparse-array matrices, single precision, views, objects read from
+  `.h5ad`, and file-backed objects (tested for each).
 - Helpers without a direct R counterpart: `get_rotation`,
   `ccposition_density`, `circular_correlation`.
 - Regression tests comparing every numerical output with reference output of

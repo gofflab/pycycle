@@ -109,7 +109,7 @@ def plot_emb_circle_scale(
         raise KeyError(f"The facet_by variable {facet_by!r} does not exist in adata.obs.")
 
     basis = _resolve_basis(adata, dimred)
-    emb = np.asarray(adata.obsm[basis])[:, list(dims)]
+    emb: np.ndarray = np.asarray(adata.obsm[basis])[:, list(dims)]
     color = adata.obs[color_by].to_numpy(dtype=np.float64)
     cmap = cyclic_cmap(hue_colors, hue_n)
 
